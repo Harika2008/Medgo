@@ -2,53 +2,34 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Stethoscope, 
-  Pill, 
-  Ambulance, 
-  History, 
-  Shield, 
-  Heart, 
-  Brain,
-  Zap,
-  MapPin,
-  Clock,
-  Star,
-  ChevronRight,
-  Menu,
-  User,
-  LogOut
-} from "lucide-react";
+import { Stethoscope, Pill, Ambulance, History, Shield, Heart, Brain, Zap, MapPin, Clock, Star, ChevronRight, Menu, User, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Dashboard } from "@/components/dashboard/Dashboard";
-
 const Index = () => {
-  const { user, loading, signOut, incrementInteraction } = useAuth();
+  const {
+    user,
+    loading,
+    signOut,
+    incrementInteraction
+  } = useAuth();
   const [activeView, setActiveView] = useState('home');
-
   const handleFeatureClick = (feature: string) => {
     incrementInteraction();
-    
     if (user) {
       setActiveView(feature);
     }
   };
-
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
+    return <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
-      </div>
-    );
+      </div>;
   }
 
-// If user is logged in, take them to their dashboard (role-based)
-if (user) {
-  return <Dashboard user={user} onLogout={signOut} initialView={activeView !== 'home' ? activeView : undefined} />;
-}
-
-  return (
-    <div className="min-h-screen bg-background">
+  // If user is logged in, take them to their dashboard (role-based)
+  if (user) {
+    return <Dashboard user={user} onLogout={signOut} initialView={activeView !== 'home' ? activeView : undefined} />;
+  }
+  return <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b bg-card/90 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
@@ -63,8 +44,7 @@ if (user) {
             </div>
             
             <div className="flex items-center space-x-4">
-              {user ? (
-                <div className="flex items-center space-x-2">
+              {user ? <div className="flex items-center space-x-2">
                   <Button variant="ghost" size="sm">
                     <User className="h-4 w-4 mr-2" />
                     {user.user_metadata?.first_name || user.email}
@@ -73,12 +53,9 @@ if (user) {
                     <LogOut className="h-4 w-4 mr-2" />
                     Sign Out
                   </Button>
-                </div>
-              ) : (
-                <Badge variant="outline" className="text-xs">
+                </div> : <Badge variant="outline" className="text-xs">
                   Browse freely • Sign in for full access
-                </Badge>
-              )}
+                </Badge>}
             </div>
           </div>
         </div>
@@ -100,7 +77,7 @@ if (user) {
           </div>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="px-8" onClick={() => handleFeatureClick('scanner')}>
+            <Button size="lg" className="px-8 bg-primary" onClick={() => handleFeatureClick('scanner')}>
               <Pill className="h-5 w-5 mr-2" />
               Scan Medicine
               <ChevronRight className="h-4 w-4 ml-2" />
@@ -115,11 +92,7 @@ if (user) {
             </Button>
           </div>
 
-          {!user && (
-            <p className="text-sm text-muted-foreground">
-              Try any feature above • You'll be prompted to create an account for full access
-            </p>
-          )}
+          {!user}
         </div>
       </section>
 
@@ -144,8 +117,6 @@ if (user) {
           </p>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
