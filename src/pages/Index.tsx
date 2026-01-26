@@ -38,25 +38,12 @@ const Index = () => {
               <div className="h-8 w-8 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
                 <Stethoscope className="h-5 w-5 text-white" />
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent text-center">
                 MedGo
               </span>
             </div>
             
-            <div className="flex items-center space-x-4">
-              {user ? <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm">
-                    <User className="h-4 w-4 mr-2" />
-                    {user.user_metadata?.first_name || user.email}
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={signOut}>
-                    <LogOut className="h-4 w-4 mr-2" />
-                    Sign Out
-                  </Button>
-                </div> : <Badge variant="outline" className="text-xs">
-                  Browse freely • Sign in for full access
-                </Badge>}
-            </div>
+            
           </div>
         </div>
       </header>
